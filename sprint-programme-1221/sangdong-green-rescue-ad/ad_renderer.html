@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>북스케이프 · 핸썹과 초록 구조대 30초 광고</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #103831;
+    font-family: "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #FAF8F0;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+  }
+
+  /* Global top brand bar (subtle, matches Bookscape UI) */
+  #brand-pill {
+    position: absolute;
+    top: 38px;
+    left: 48px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    background: rgba(250, 248, 240, 0.92);
+    border: 3px solid rgba(17, 66, 58, 0.18);
+    box-shadow: 0 12px 30px rgba(16, 56, 49, 0.18);
+  }
+  .leaf-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50% 0 50% 50%;
+    background: linear-gradient(135deg, #2AD174, #148C56);
+    transform: rotate(-15deg);
+  }
+  #brand-pill .b-sub {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1B6B58;
+    letter-spacing: -0.02em;
+  }
+  #brand-pill .b-main {
+    font-size: 24px;
+    font-weight: 900;
+    color: #0F3D36;
+    letter-spacing: -0.02em;
+  }
+
+  /* Bottom Subtitle Capsule (high readability even muted) */
+  #subtitle-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 44px;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  #subtitle-box {
+    padding: 18px 46px;
+    border-radius: 999px;
+    background: rgba(15, 58, 50, 0.88);
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    color: #FFFFFF;
+    font-size: 42px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-align: center;
+    line-height: 1.25;
+    transform-origin: center bottom;
+  }
+  #subtitle-box .accent {
+    color: #FFD84D;
+  }
+
+  /* Scene 1: Split Screen */
+  #s1-left {
+    position: absolute;
+    top: 0; left: 0;
+    width: 960px; height: 1080px;
+    overflow: hidden;
+  }
+  #s1-right {
+    position: absolute;
+    top: 0; right: 0;
+    width: 960px; height: 1080px;
+    overflow: hidden;
+  }
+  #s1-divider {
+    position: absolute;
+    top: 0; bottom: 0; left: 956px;
+    width: 8px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.2), #FFD84D, rgba(255,255,255,0.2));
+    box-shadow: 0 0 28px rgba(255, 216, 77, 0.85);
+    z-index: 15;
+  }
+  .panel-tag {
+    position: absolute;
+    top: 150px;
+    padding: 12px 28px;
+    border-radius: 999px;
+    font-size: 28px;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    z-index: 12;
+  }
+  #s1-tag-left {
+    left: 48px;
+    background: rgba(55, 72, 82, 0.82);
+    color: #E8EFF2;
+    border: 2px solid rgba(255,255,255,0.25);
+  }
+  #s1-tag-right {
+    top: 44px;
+    right: 48px;
+    background: linear-gradient(135deg, #FFC928, #F5A200);
+    color: #163B34;
+    border: 3px solid #FFF7D6;
+  }
+  /* Pulsing touch ring over kiosk play button on right panel */
+  #touch-ring-1, #touch-ring-2 {
+    position: absolute;
+    left: 1682px;
+    top: 472px;
+    width: 152px;
+    height: 152px;
+    margin-left: -76px;
+    margin-top: -76px;
+    border-radius: 50%;
+    border: 6px solid #FFE26A;
+    box-shadow: 0 0 30px rgba(255, 226, 106, 0.9);
+    z-index: 20;
+    opacity: 0;
+  }
+  #touch-pill {
+    position: absolute;
+    left: 1582px;
+    top: 604px;
+    padding: 14px 32px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FFD84D, #F5B000);
+    color: #0F3D36;
+    font-size: 30px;
+    font-weight: 900;
+    border: 4px solid #FFFFFF;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    z-index: 22;
+  }
+
+  /* Flash / radial green transition wave at 5.0s */
+  #magic-wave {
+    position: absolute;
+    left: 1682px;
+    top: 472px;
+    width: 100px;
+    height: 100px;
+    margin-left: -50px;
+    margin-top: -50px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,244,179,0.98) 0%, rgba(54,217,128,0.92) 45%, rgba(20,148,92,0.0) 72%);
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Scene 2: Mascot Hero Burst */
+  #s2-title-card {
+    position: absolute;
+    top: 32px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 20;
+  }
+  #s2-kicker {
+    padding: 8px 26px;
+    border-radius: 999px;
+    background: #147D56;
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(20, 125, 86, 0.3);
+  }
+  #s2-headline {
+    font-size: 68px;
+    font-weight: 900;
+    color: #0F3D36;
+    letter-spacing: -0.03em;
+    text-shadow: 0 4px 0 #FFFFFF, 0 10px 26px rgba(15, 61, 54, 0.22);
+  }
+
+  /* Scene 3: Air & Pond Split Reveal */
+  #s3-after-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  #s3-wipe-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 10px;
+    background: linear-gradient(180deg, #7FF5FF, #FFFFFF, #46E596);
+    box-shadow: 0 0 36px rgba(84, 240, 255, 0.95);
+    z-index: 14;
+  }
+  #s3-card {
+    position: absolute;
+    right: 64px;
+    top: 138px;
+    width: 820px;
+    height: 510px;
+    border-radius: 36px;
+    overflow: hidden;
+    border: 8px solid #FAF8F0;
+    box-shadow: 0 28px 65px rgba(10, 48, 42, 0.38);
+    z-index: 25;
+  }
+  #s3-pills {
+    position: absolute;
+    left: 64px;
+    top: 156px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 25;
+  }
+  .mission-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 34px;
+    border-radius: 999px;
+    color: #FFFFFF;
+    font-size: 34px;
+    font-weight: 900;
+    border: 4px solid rgba(255,255,255,0.88);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+  }
+
+  /* Scene 4: Garden Bloom + 6 Missions + 12 Badges */
+  #s4-hud {
+    position: absolute;
+    top: 42px;
+    right: 48px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 34px;
+    border-radius: 999px;
+    background: rgba(250, 248, 240, 0.95);
+    border: 4px solid #F5B700;
+    box-shadow: 0 16px 36px rgba(15, 61, 54, 0.28);
+  }
+  #s4-badge-label {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0F3D36;
+  }
+  #s4-badge-num {
+    font-size: 40px;
+    font-weight: 900;
+    color: #D98200;
+    min-width: 118px;
+    text-align: center;
+  }
+  #s4-chips {
+    position: absolute;
+    left: 56px;
+    top: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 25;
+  }
+  .zone-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 28px;
+    border-radius: 999px;
+    font-size: 28px;
+    font-weight: 900;
+    color: #FFFFFF;
+    border: 3px solid rgba(255,255,255,0.85);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    opacity: 0;
+  }
+
+  /* Scene 5: Full Park Bloom 100% + Kids Celebrating */
+  #s5-after-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  #s5-wipe-glow {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 14px;
+    background: linear-gradient(180deg, #FFF7B2, #46E596, #FFF7B2);
+    box-shadow: 0 0 46px rgba(70, 229, 150, 0.95), 0 0 18px #FFFFFF;
+    z-index: 16;
+  }
+  #s5-kids-wrap {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    z-index: 18;
+  }
+  #s5-meter-card {
+    position: absolute;
+    top: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 960px;
+    padding: 20px 38px;
+    border-radius: 32px;
+    background: rgba(250, 248, 240, 0.95);
+    border: 4px solid #22A861;
+    box-shadow: 0 18px 44px rgba(10, 52, 42, 0.30);
+    z-index: 30;
+  }
+  .meter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 12px;
+  }
+  .meter-title {
+    font-size: 27px;
+    font-weight: 900;
+    color: #0F3D36;
+    white-space: nowrap;
+  }
+  #meter-pct {
+    font-size: 32px;
+    font-weight: 900;
+    color: #169956;
+    white-space: nowrap;
+  }
+  .meter-track {
+    width: 100%;
+    height: 24px;
+    border-radius: 999px;
+    background: #DCE8E2;
+    overflow: hidden;
+  }
+  #meter-fill {
+    height: 100%;
+    width: 20%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #34D37B, #169956, #FFD84D);
+  }
+
+  /* Scene 6: Finale End Card */
+  #scene6 {
+    background: radial-gradient(circle at 50% 35%, #FFFDF5 0%, #EFF8F2 55%, #D9F0E3 100%);
+  }
+  #s6-bg-blur {
+    position: absolute;
+    inset: -20px;
+    width: calc(100% + 40px);
+    height: calc(100% + 40px);
+    object-fit: cover;
+    opacity: 0.22;
+    filter: blur(10px) saturate(1.25);
+  }
+  #s6-layout {
+    position: relative;
+    z-index: 15;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding-bottom: 20px;
+  }
+  #s6-mascot-frame {
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 12px solid #FFFFFF;
+    box-shadow: 0 24px 60px rgba(15, 61, 54, 0.24), 0 0 0 8px rgba(42, 209, 116, 0.35);
+    background: #FAF6E8;
+  }
+  #s6-mascot-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.18);
+  }
+  #s6-free-tag {
+    padding: 12px 34px;
+    border-radius: 999px;
+    background: #147D56;
+    color: #FFFFFF;
+    font-size: 30px;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(20, 125, 86, 0.28);
+  }
+  #s6-main-title {
+    font-size: 76px;
+    font-weight: 900;
+    color: #0F3D36;
+    letter-spacing: -0.03em;
+    text-align: center;
+    line-height: 1.15;
+  }
+  #s6-main-title span {
+    color: #169956;
+  }
+  #s6-cta-btn {
+    margin-top: 8px;
+    padding: 24px 64px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #FFE054, #F5AE00);
+    color: #0F3D36;
+    font-size: 44px;
+    font-weight: 900;
+    border: 6px solid #FFFFFF;
+    box-shadow: 0 18px 40px rgba(245, 174, 0, 0.42);
+  }
+
+  /* Particle canvas overlay for petals, sparkles, leaves */
+  #fx-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    z-index: 55;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- SCENE 1: 0.0 - 5.0s Split Screen (Muted Park vs Child Touching Kiosk) -->
+  <div id="scene1" class="scene">
+    <div id="s1-left">
+      <img id="s1-park-before" class="bg-img" src="IMG_PARK_BEFORE" style="object-position: 42% 50%;" />
+      <div id="s1-tag-left" class="panel-tag">잠시 색을 잃은 공원</div>
+    </div>
+    <div id="s1-right">
+      <img id="s1-child-kiosk" class="bg-img" src="IMG_CHILD_KIOSK" style="object-position: 54% 50%;" />
+      <div id="s1-tag-right" class="panel-tag">상동도서관 앞 체험존</div>
+    </div>
+    <div id="s1-divider"></div>
+    <div id="touch-ring-1"></div>
+    <div id="touch-ring-2"></div>
+    <div id="touch-pill">출동! ▶</div>
+  </div>
+
+  <!-- SCENE 2: 5.0 - 10.0s Mascot Hero Entrance -->
+  <div id="scene2" class="scene">
+    <img id="s2-mascot" class="bg-img" src="IMG_MASCOT_HERO" />
+    <div id="s2-title-card">
+      <div id="s2-kicker">상동도서관 · 북스케이프</div>
+      <div id="s2-headline">핸썹과 초록 구조대!</div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: 10.0 - 15.0s Air & Pond Magic Wipe -->
+  <div id="scene3" class="scene">
+    <img id="s3-before" class="bg-img" src="IMG_PARK_BEFORE" />
+    <div id="s3-after-clip">
+      <img id="s3-after" class="bg-img" src="IMG_PARK_AFTER" />
+    </div>
+    <div id="s3-wipe-line"></div>
+    <div id="s3-pills">
+      <div id="s3-pill-1" class="mission-pill" style="background: linear-gradient(135deg, #28B4E5, #1485B8);">💨 매연 구름 없애기</div>
+      <div id="s3-pill-2" class="mission-pill" style="background: linear-gradient(135deg, #1CB8A6, #11827B);">💧 연못 깨끗이 하기</div>
+    </div>
+    <div id="s3-card">
+      <img id="s3-air-pond-img" class="bg-img" src="IMG_AIR_POND" />
+    </div>
+  </div>
+
+  <!-- SCENE 4: 15.0 - 20.0s Garden Bloom, Recycling & 12 Green Badges -->
+  <div id="scene4" class="scene">
+    <img id="s4-garden" class="bg-img" src="IMG_GARDEN_BLOOM" />
+    <div id="s4-hud">
+      <div id="s4-badge-label">🏅 우리의 초록 배지</div>
+      <div id="s4-badge-num">0 / 12</div>
+    </div>
+    <div id="s4-chips">
+      <div id="chip-0" class="zone-chip" style="background:#E09B19;">🌱 토양 · 흙 속 오염 물리치기</div>
+      <div id="chip-1" class="zone-chip" style="background:#26A65B;">🌳 나무 · 핸썹의 숲속 피하기</div>
+      <div id="chip-2" class="zone-chip" style="background:#7C5CFA;">🚰 물 절약 · 아슬아슬 줄타기</div>
+      <div id="chip-3" class="zone-chip" style="background:#26A9E0;">☁️ 공기 · 매연 구름 없애기</div>
+      <div id="chip-4" class="zone-chip" style="background:#16A096;">🪷 연못 · 연못 깨끗이 하기</div>
+      <div id="chip-5" class="zone-chip" style="background:#E85A4F;">♻️ 자원순환 · 새총 브레이커</div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: 20.0 - 25.0s Shared Park 100% Bloom + Celebrating Kids -->
+  <div id="scene5" class="scene">
+    <img id="s5-before" class="bg-img" src="IMG_PARK_BEFORE" />
+    <div id="s5-after-wrap">
+      <img id="s5-after" class="bg-img" src="IMG_PARK_AFTER" />
+    </div>
+    <div id="s5-wipe-glow"></div>
+    <div id="s5-kids-wrap">
+      <img id="s5-kids" class="bg-img" src="IMG_KIDS_CELEBRATE" />
+    </div>
+    <div id="s5-meter-card">
+      <div class="meter-top">
+        <div class="meter-title">🌿 함께 가꾸는 상동도서관 초록 공원</div>
+        <div id="meter-pct">100% 회복 완료!</div>
+      </div>
+      <div class="meter-track"><div id="meter-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- SCENE 6: 25.0 - 30.0s Finale End Card -->
+  <div id="scene6" class="scene">
+    <img id="s6-bg-blur" src="IMG_PARK_AFTER" />
+    <div id="s6-layout">
+      <div id="s6-free-tag">상동도서관 앞 무료 체험 · 개인정보 입력 없음</div>
+      <div id="s6-mascot-frame"><img src="IMG_MASCOT_HERO" /></div>
+      <div id="s6-main-title"><span>북스케이프</span> · 핸썹과 초록 구조대</div>
+      <div id="s6-cta-btn">지금 바로 터치해 보세요! ▶</div>
+    </div>
+  </div>
+
+  <!-- Magic Radial Transition Wave -->
+  <div id="magic-wave"></div>
+
+  <!-- Persistent Subtle Brand Pill (Scenes 1-5) -->
+  <div id="brand-pill">
+    <div class="leaf-dot"></div>
+    <div>
+      <div class="b-sub">상동도서관 · 북스케이프</div>
+      <div class="b-main">핸썹과 초록 구조대</div>
+    </div>
+  </div>
+
+  <!-- Particle Canvas Overlay -->
+  <canvas id="fx-canvas" width="1920" height="1080"></canvas>
+
+  <!-- Crisp Korean Subtitles -->
+  <div id="subtitle-wrap">
+    <div id="subtitle-box"></div>
+  </div>
+</div>
+
+<script>
+const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOutCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOutCubic = x => {
+  x = clamp(x);
+  return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
+};
+const easeOutBack = x => {
+  x = clamp(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+};
+
+// Deterministic pseudo-random particle definitions
+function seededRand(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+const rnd = seededRand(20261221);
+const PARTICLES = Array.from({length: 68}, (_, i) => ({
+  x0: rnd() * 1920,
+  y0: rnd() * 1080,
+  vx: (rnd() - 0.5) * 140,
+  vy: -60 - rnd() * 130,
+  size: 10 + rnd() * 20,
+  rot: rnd() * Math.PI * 2,
+  vrot: (rnd() - 0.5) * 4.5,
+  kind: i % 3 === 0 ? 'leaf' : (i % 3 === 1 ? 'sparkle' : 'petal'),
+  color: ['#3AD97E', '#FFD84D', '#FF8AB5', '#6BE6FF', '#FFFFFF'][i % 5],
+  phase: rnd() * 10,
+}));
+
+const ctx = document.getElementById('fx-canvas').getContext('2d');
+
+function drawParticles(t) {
+  ctx.clearRect(0, 0, 1920, 1080);
+  if (t < 4.7) return;
+  let intensity = 0.0;
+  if (t >= 4.7 && t < 10.0) intensity = clamp((t - 4.7) / 0.6) * 0.9;
+  else if (t >= 10.0 && t < 20.0) intensity = 0.65;
+  else if (t >= 20.0 && t < 25.2) intensity = 1.0;
+  else intensity = 0.55;
+
+  for (const p of PARTICLES) {
+    const dt = t - 4.7 + p.phase;
+    const x = ((p.x0 + p.vx * dt + Math.sin(dt * 1.8 + p.phase) * 45) % 2020 + 2020) % 2020 - 50;
+    const y = ((p.y0 + p.vy * dt) % 1180 + 1180) % 1180 - 50;
+    const rot = p.rot + p.vrot * dt;
+    const alpha = intensity * (0.55 + 0.45 * Math.sin(dt * 3.0 + p.phase));
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.globalAlpha = clamp(alpha, 0, 0.92);
+    ctx.fillStyle = p.color;
+
+    if (p.kind === 'leaf') {
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size, p.size * 0.48, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (p.kind === 'sparkle') {
+      const r = p.size * 0.72;
+      ctx.beginPath();
+      for (let k = 0; k < 8; k++) {
+        const ang = (k * Math.PI) / 4;
+        const rad = k % 2 === 0 ? r : r * 0.32;
+        const px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+        if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+const SUBTITLES = [
+  { s: 0.25, e: 4.85, html: '우리 공원에 <span class="accent">초록</span>을 돌려줄 수 있을까?' },
+  { s: 5.15, e: 9.85, html: '<span class="accent">터치 한 번</span>으로 시작되는 초록 구조!' },
+  { s: 10.15, e: 14.85, html: '하늘은 더 <span class="accent">맑게</span>, 연못은 더 <span class="accent">깨끗하게!</span>' },
+  { s: 15.15, e: 19.85, html: '물·흙·나무·자원까지 <span class="accent">우리 손으로</span> 지켜요!' },
+  { s: 20.15, e: 24.85, html: '함께 가꾸는 우리 <span class="accent">상동도서관 초록 공원</span>' },
+];
+
+const $ = id => document.getElementById(id);
+
+window.renderAt = function(t) {
+  // Hide all scenes first
+  for (let i = 1; i <= 6; i++) {
+    $('scene' + i).style.opacity = '0';
+  }
+
+  // Brand pill visibility (hide on scene 6 where full brand logo is centered)
+  $('brand-pill').style.opacity = t < 24.6 ? '1' : String(clamp((25.0 - t) / 0.4));
+
+  // Subtitle handling
+  let activeSub = null;
+  for (const sub of SUBTITLES) {
+    if (t >= sub.s && t <= sub.e) { activeSub = sub; break; }
+  }
+  const subBox = $('subtitle-box');
+  if (activeSub) {
+    const fin = easeOutCubic((t - activeSub.s) / 0.28);
+    const fout = easeOutCubic((activeSub.e - t) / 0.25);
+    const op = Math.min(fin, fout);
+    subBox.innerHTML = activeSub.html;
+    subBox.style.opacity = String(op);
+    subBox.style.transform = `translateY(${lerp(24, 0, fin)}px) scale(${lerp(0.95, 1, fin)})`;
+  } else {
+    subBox.style.opacity = '0';
+  }
+
+  // --- SCENE 1: 0.0 -> 5.1s ---
+  if (t < 5.25) {
+    const op = t < 4.9 ? 1 : clamp((5.25 - t) / 0.35);
+    $('scene1').style.opacity = String(op);
+    const p = clamp(t / 5.0);
+    // Gentle slow Ken Burns on left & right panels
+    $('s1-park-before').style.transform = `scale(${lerp(1.03, 1.11, p)}) translateX(${lerp(0, 26, p)}px)`;
+    $('s1-child-kiosk').style.transform = `scale(${lerp(1.02, 1.12, p)}) translateX(${lerp(10, -24, p)}px)`;
+
+    // Pulsing touch rings on right kiosk play button
+    const pulse1 = (t * 0.9) % 1;
+    $('touch-ring-1').style.opacity = String(Math.sin(pulse1 * Math.PI) * 0.95);
+    $('touch-ring-1').style.transform = `scale(${lerp(0.7, 1.85, pulse1)})`;
+
+    const pulse2 = ((t * 0.9) + 0.5) % 1;
+    $('touch-ring-2').style.opacity = String(Math.sin(pulse2 * Math.PI) * 0.75);
+    $('touch-ring-2').style.transform = `scale(${lerp(0.7, 1.85, pulse2)})`;
+
+    // Button press bounce right around 4.65 - 4.95s
+    const press = t > 4.6 ? 1 - 0.14 * Math.sin(clamp((t - 4.6) / 0.3) * Math.PI) : 1 + 0.04 * Math.sin(t * 5.0);
+    $('touch-pill').style.transform = `scale(${press})`;
+  }
+
+  // --- MAGIC RADIAL WAVE AT 4.75 -> 5.65s ---
+  if (t >= 4.75 && t <= 5.75) {
+    const u = clamp((t - 4.75) / 0.9);
+    const scale = lerp(0.5, 42, easeInOutCubic(u));
+    const op = u < 0.45 ? easeOutCubic(u / 0.45) : 1 - easeOutCubic((u - 0.45) / 0.55);
+    $('magic-wave').style.opacity = String(op);
+    $('magic-wave').style.transform = `scale(${scale})`;
+  } else {
+    $('magic-wave').style.opacity = '0';
+  }
+
+  // --- SCENE 2: 5.0 -> 10.2s ---
+  if (t >= 4.95 && t < 10.35) {
+    const fin = easeOutCubic((t - 4.95) / 0.4);
+    const fout = t > 9.9 ? clamp((10.35 - t) / 0.45) : 1;
+    $('scene2').style.opacity = String(Math.min(fin, fout));
+    const lt = clamp((t - 5.0) / 5.0);
+    const bounce = easeOutBack(clamp((t - 5.0) / 0.65));
+    const floatY = 46 + Math.sin((t - 5.0) * 3.6) * 8;
+    const baseScale = lerp(1.09, 1.15, lt) * lerp(0.96, 1.0, clamp(bounce, 0, 1.04));
+    $('s2-mascot').style.transform = `scale(${baseScale}) translateY(${floatY}px)`;
+    $('s2-title-card').style.transform = `translateY(${lerp(-40, 0, easeOutCubic((t - 5.15) / 0.55))}px)`;
+    $('s2-title-card').style.opacity = String(easeOutCubic((t - 5.15) / 0.45));
+  }
+
+  // --- SCENE 3: 10.0 -> 15.2s ---
+  if (t >= 9.9 && t < 15.35) {
+    const fin = easeOutCubic((t - 9.9) / 0.45);
+    const fout = t > 14.9 ? clamp((15.35 - t) / 0.45) : 1;
+    $('scene3').style.opacity = String(Math.min(fin, fout));
+    const lt = clamp((t - 10.0) / 5.0);
+
+    // Pixel-aligned park before -> after wipe sweeping across background!
+    const wipeU = easeInOutCubic(clamp((t - 10.2) / 2.6));
+    const wipeX = lerp(0, 1920, wipeU);
+    $('s3-after-clip').style.clipPath = `inset(0px ${1920 - wipeX}px 0px 0px)`;
+    $('s3-wipe-line').style.left = `${wipeX - 5}px`;
+    $('s3-wipe-line').style.opacity = (wipeU > 0.01 && wipeU < 0.99) ? '1' : '0';
+
+    const bgScale = lerp(1.02, 1.09, lt);
+    $('s3-before').style.transform = `scale(${bgScale})`;
+    $('s3-after').style.transform = `scale(${bgScale})`;
+
+    // Floating mission highlight card (Air & Pond mascot scene)
+    const cardPop = easeOutBack(clamp((t - 10.35) / 0.65));
+    $('s3-card').style.transform = `translateY(${lerp(50, 0, clamp(cardPop, 0, 1.05))}px) scale(${lerp(0.85, 1.0, clamp(cardPop, 0, 1.05))})`;
+    $('s3-card').style.opacity = String(clamp((t - 10.35) / 0.35));
+    $('s3-air-pond-img').style.transform = `scale(${lerp(1.04, 1.14, lt)})`;
+
+    // Two mission pills sliding in
+    const p1 = easeOutBack(clamp((t - 10.6) / 0.5));
+    const p2 = easeOutBack(clamp((t - 11.4) / 0.5));
+    $('s3-pill-1').style.transform = `translateX(${lerp(-120, 0, clamp(p1, 0, 1.08))}px)`;
+    $('s3-pill-1').style.opacity = String(clamp((t - 10.6) / 0.3));
+    $('s3-pill-2').style.transform = `translateX(${lerp(-120, 0, clamp(p2, 0, 1.08))}px)`;
+    $('s3-pill-2').style.opacity = String(clamp((t - 11.4) / 0.3));
+  }
+
+  // --- SCENE 4: 15.0 -> 20.2s ---
+  if (t >= 14.9 && t < 20.35) {
+    const fin = easeOutCubic((t - 14.9) / 0.45);
+    const fout = t > 19.9 ? clamp((20.35 - t) / 0.45) : 1;
+    $('scene4').style.opacity = String(Math.min(fin, fout));
+    const lt = clamp((t - 15.0) / 5.0);
+
+    $('s4-garden').style.transform = `scale(${lerp(1.02, 1.11, lt)}) translateX(${lerp(16, -12, lt)}px)`;
+
+    // 6 eco-mission zone chips popping in sequentially
+    for (let i = 0; i < 6; i++) {
+      const start = 15.15 + i * 0.42;
+      const u = clamp((t - start) / 0.42);
+      const b = easeOutBack(u);
+      const el = $('chip-' + i);
+      el.style.opacity = String(clamp(u * 2.2));
+      el.style.transform = `translateX(${lerp(-90, 0, clamp(b, 0, 1.06))}px) scale(${lerp(0.88, 1.0, clamp(b, 0, 1.06))})`;
+    }
+
+    // 12 Green Badges ticking smoothly up from 0 -> 12
+    const badgeCount = Math.min(12, Math.floor(lerp(1, 13, easeOutCubic(clamp((t - 15.2) / 3.4)))));
+    $('s4-badge-num').textContent = `${badgeCount} / 12`;
+    const hudPop = 1 + 0.05 * Math.sin(clamp((t - 15.0) * 6));
+    $('s4-hud').style.transform = `scale(${badgeCount === 12 ? 1.06 : 1.0})`;
+  }
+
+  // --- SCENE 5: 20.0 -> 25.2s ---
+  if (t >= 19.9 && t < 25.35) {
+    const fin = easeOutCubic((t - 19.9) / 0.4);
+    const fout = t > 24.85 ? clamp((25.35 - t) / 0.5) : 1;
+    $('scene5').style.opacity = String(Math.min(fin, fout));
+    const lt = clamp((t - 20.0) / 5.0);
+
+    // Full-screen pixel-aligned before -> after bloom wipe (20.0 -> 22.1s)
+    const wipeU = easeInOutCubic(clamp((t - 20.05) / 2.05));
+    const wipeX = lerp(0, 1920, wipeU);
+    $('s5-after-wrap').style.clipPath = `inset(0px ${1920 - wipeX}px 0px 0px)`;
+    $('s5-wipe-glow').style.left = `${wipeX - 7}px`;
+    $('s5-wipe-glow').style.opacity = (wipeU > 0.01 && wipeU < 0.99) ? '1' : '0';
+
+    const parkScale = lerp(1.01, 1.07, lt);
+    $('s5-before').style.transform = `scale(${parkScale})`;
+    $('s5-after').style.transform = `scale(${parkScale})`;
+
+    // Shared park meter smoothly rises 25% -> 100% synced with the bloom wipe
+    const pct = Math.round(lerp(28, 100, wipeU));
+    const tiles = Math.round(lerp(7, 24, wipeU));
+    $('meter-fill').style.width = `${pct}%`;
+    $('meter-pct').textContent = pct >= 100 ? '24/24칸 · 100% 회복!' : `${tiles}/24칸 · ${pct}%`;
+
+    // Crossfade to celebrating kids in front of Sangdong Library (22.3 -> 25.0s)
+    const kidsFade = easeInOutCubic(clamp((t - 22.25) / 0.75));
+    $('s5-kids-wrap').style.opacity = String(kidsFade);
+    $('s5-kids').style.transform = `scale(${lerp(1.03, 1.11, clamp((t - 22.2) / 3.0))})`;
+  }
+
+  // --- SCENE 6: 25.0 -> 30.0s ---
+  if (t >= 24.85) {
+    const fin = easeOutCubic((t - 24.85) / 0.5);
+    // Gentle soft fade-out on final 0.35s for clean loop/end
+    const fout = t > 29.65 ? clamp((30.0 - t) / 0.35) : 1;
+    $('scene6').style.opacity = String(Math.min(fin, fout));
+
+    const u = clamp((t - 25.0) / 0.7);
+    const frameBounce = easeOutBack(u);
+    const floatY = Math.sin((t - 25.0) * 3.5) * 7;
+    $('s6-mascot-frame').style.transform = `scale(${lerp(0.65, 1.0, clamp(frameBounce, 0, 1.08))}) translateY(${floatY}px)`;
+
+    const titleU = easeOutCubic(clamp((t - 25.2) / 0.55));
+    $('s6-main-title').style.opacity = String(titleU);
+    $('s6-main-title').style.transform = `translateY(${lerp(28, 0, titleU)}px)`;
+
+    const ctaU = easeOutBack(clamp((t - 25.55) / 0.55));
+    const ctaPulse = t > 26.2 ? 1 + 0.038 * Math.sin((t - 26.2) * 5.2) : 1;
+    $('s6-cta-btn').style.opacity = String(clamp((t - 25.55) / 0.3));
+    $('s6-cta-btn').style.transform = `scale(${lerp(0.75, 1.0, clamp(ctaU, 0, 1.08)) * ctaPulse})`;
+  }
+
+  drawParticles(t);
+};
+
+// Initial preview render
+window.renderAt(0.0);
+</script>
+</body>
+</html>
