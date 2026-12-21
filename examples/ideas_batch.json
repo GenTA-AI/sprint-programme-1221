@@ -1,0 +1,31 @@
+{
+  "reference_video_uri": "https://example.com/templates/curious_singalong_45s.mp4",
+  "age_band": "4-7",
+  "mascot_name": "Pip the Curious Fox",
+  "ideas": [
+    {
+      "idea_id": "friendly_dinos",
+      "topic": "Friendly Dinosaurs Count to 5",
+      "learning_goal": "Counting from 1 to 5 with joyful baby dinosaurs hatching from colorful eggs",
+      "world_theme": "Sunny pastel dino valley with giant bouncy ferns"
+    },
+    {
+      "idea_id": "sleepy_planets",
+      "topic": "Zooming Past the Sleepy Planets",
+      "learning_goal": "Naming colors and shapes of planets in a bubbly cardboard rocket",
+      "world_theme": "Sparkly pastel star clouds and smiling ringed planets"
+    },
+    {
+      "idea_id": "ocean_helpers",
+      "topic": "Bubble Helpers Under the Sea",
+      "learning_goal": "Teamwork and kindness with a cheerful baby octopus and sea turtle",
+      "world_theme": "Bright sunlit coral garden filled with glowing rainbow bubbles"
+    },
+    {
+      "idea_id": "rainbow_kitchen",
+      "topic": "Rainbow Crunch in the Sunny Kitchen",
+      "learning_goal": "Learning rainbow colors using happy dancing fruits and vegetables",
+      "world_theme": "Cozy bright storybook kitchen with colorful fruit banners"
+    }
+  ]
+}
