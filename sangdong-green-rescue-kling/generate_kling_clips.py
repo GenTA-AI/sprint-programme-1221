@@ -163,9 +163,9 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
 
-    api_key = os.environ.get("FAL_KEY", "").strip()
+    api_key = (os.environ.get("FAL_API") or os.environ.get("FAL_KEY") or "").strip()
     if not api_key:
-        print("Error: FAL_KEY environment variable is not set.", file=sys.stderr)
+        print("Error: FAL_API / FAL_KEY environment variable is not set.", file=sys.stderr)
         sys.exit(1)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)

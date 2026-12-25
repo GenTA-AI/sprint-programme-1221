@@ -53,18 +53,18 @@
   }
   #ground-shadow {
     position: absolute;
-    left: 1225px; top: 962px;
-    width: 245px; height: 42px;
+    left: 1160px; top: 890px;
+    width: 210px; height: 34px;
     border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(14, 34, 24, 0.34) 0%, rgba(14, 34, 24, 0.12) 55%, transparent 78%);
+    background: radial-gradient(ellipse, rgba(14, 34, 24, 0.30) 0%, rgba(14, 34, 24, 0.10) 55%, transparent 78%);
     filter: blur(8px);
   }
   #mascot-wrap {
     position: absolute;
-    left: 1054px;
-    top: 2px;
-    width: 495px;
-    height: 495px;
+    left: 1016px;
+    top: 112px;
+    width: 430px;
+    height: 430px;
     transform-origin: 35% 55%;
   }
   #mascot-wrap img {
@@ -76,16 +76,16 @@
   }
   #highfive-glow {
     position: absolute;
-    left: 1196px; top: 276px;
-    width: 156px; height: 156px;
-    margin-left: -78px; margin-top: -78px;
+    left: 1140px; top: 352px;
+    width: 146px; height: 146px;
+    margin-left: -73px; margin-top: -73px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(255,255,240,0.92) 0%, rgba(255,224,102,0.55) 32%, rgba(255,204,51,0.12) 60%, transparent 76%);
     opacity: 0;
   }
   #highfive-svg {
     position: absolute;
-    left: 1076px; top: 156px;
+    left: 1020px; top: 232px;
     width: 240px; height: 240px;
     opacity: 0;
   }
@@ -185,10 +185,10 @@ const easeOutBack = x => {
 };
 
 const SUBS = [
-  { s: 0.15, e: 3.35, html: '도서관 앞 공원, <span class="hi">작은 문제</span>가 숨어 있어!' },
-  { s: 3.65, e: 8.15, html: '직접 <span class="hi">게임에 도전</span>하며 원인을 깨달아요!' },
-  { s: 8.50, e: 13.05, html: '흙·물·공기·자원순환까지, <span class="hi">놀이가 습관으로!</span>' },
-  { s: 13.40, e: 16.05, html: '우리 손으로 되살린 <span class="hi">초록 공원!</span>' },
+  { s: 0.12, e: 3.35, html: '도서관 앞 공원, <span class="hi">작은 문제</span>가 숨어 있어!' },
+  { s: 3.60, e: 8.10, html: '직접 <span class="hi">게임에 도전</span>하며 원인을 깨달아요!' },
+  { s: 8.40, e: 12.75, html: '흙·물·공기·자원순환까지, <span class="hi">놀이가 습관으로!</span>' },
+  { s: 13.00, e: 15.65, html: '우리 손으로 되살린 <span class="hi">초록 공원!</span>' },
 ];
 
 const $ = id => document.getElementById(id);
@@ -211,36 +211,36 @@ window.renderAt = function(t) {
     $('sub-scrim').style.opacity = '0';
   }
 
-  // Immersive High-Five CTA from 16.25s -> 20.0s
-  if (t >= 16.25) {
-    const u = clamp((t - 16.25) / 0.55);
+  // Immersive High-Five CTA from 15.85s -> 20.0s, smoothly tracking Kling Clip 4's camera pull-back
+  if (t >= 15.85) {
+    const u = clamp((t - 15.85) / 0.55);
     const bounce = easeOutBack(u);
-    const floatY = Math.sin((t - 16.25) * 4.5) * 7;
-    $('cta-layer').style.opacity = String(easeOutCubic((t - 16.25) / 0.28));
+    const trackP = clamp((t - 15.85) / 4.15);
+    const trackY = lerp(0, 48, trackP);
+    const trackScale = lerp(1.0, 0.91, trackP);
+    const floatY = Math.sin((t - 15.85) * 4.5) * 6;
+    $('cta-layer').style.opacity = String(easeOutCubic((t - 15.85) / 0.25));
 
-    // Mascot leaps upward from bottom-right right into high-five!
-    const mx = lerp(240, 0, clamp(bounce, 0, 1.08));
-    const my = lerp(340, 0, clamp(bounce, 0, 1.08)) + floatY;
-    const rot = lerp(18, -7, clamp(bounce, 0, 1.08));
-    const sc = lerp(0.55, 1.0, clamp(bounce, 0, 1.08));
+    const mx = lerp(220, 0, clamp(bounce, 0, 1.08));
+    const my = lerp(310, 0, clamp(bounce, 0, 1.08)) + trackY + floatY;
+    const rot = lerp(16, -7, clamp(bounce, 0, 1.08));
+    const sc = lerp(0.55, 1.0, clamp(bounce, 0, 1.08)) * trackScale;
     $('mascot-wrap').style.transform = `translate(${mx}px, ${my}px) rotate(${rot}deg) scale(${sc})`;
-    $('ground-shadow').style.transform = `scale(${lerp(0.4, 1.0, u)})`;
+    $('ground-shadow').style.transform = `translateY(${trackY * 0.4}px) scale(${lerp(0.4, 1.0, u) * trackScale})`;
 
-    // Golden high-five sparkle pops right as hands meet (~16.55s)
-    if (t >= 16.50) {
-      const hu = clamp((t - 16.50) / 0.35);
-      const pulse = 1 + 0.08 * Math.sin((t - 16.50) * 8);
+    if (t >= 16.12) {
+      const hu = clamp((t - 16.12) / 0.35);
+      const pulse = 1 + 0.08 * Math.sin((t - 16.12) * 8);
       $('highfive-glow').style.opacity = String(easeOutCubic(hu));
-      $('highfive-glow').style.transform = `scale(${lerp(0.3, 1.05, easeOutBack(hu)) * pulse})`;
+      $('highfive-glow').style.transform = `translateY(${trackY}px) scale(${lerp(0.3, 1.05, easeOutBack(hu)) * pulse})`;
       $('highfive-svg').style.opacity = String(easeOutCubic(hu));
-      $('highfive-svg').style.transform = `scale(${lerp(0.4, 1.0, easeOutBack(hu))}) rotate(${(t - 16.50) * 14}deg)`;
+      $('highfive-svg').style.transform = `translateY(${trackY}px) scale(${lerp(0.4, 1.0, easeOutBack(hu))}) rotate(${(t - 16.12) * 14}deg)`;
     } else {
       $('highfive-glow').style.opacity = '0';
       $('highfive-svg').style.opacity = '0';
     }
 
-    // Editorial child-first CTA glides up gently
-    const tu = easeOutCubic(clamp((t - 16.55) / 0.50));
+    const tu = easeOutCubic(clamp((t - 16.15) / 0.50));
     $('cta-editorial').style.opacity = String(tu);
     $('cta-editorial').style.transform = `translateY(${lerp(28, 0, tu)}px)`;
   } else {
