@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: transparent;
+    font-family: "Noto Sans CJK KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: transparent;
+  }
+  /* Subtle bottom gradient for crisp box-free Korean subtitles during 0-16.2s */
+  #sub-scrim {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 220px;
+    background: linear-gradient(180deg, transparent 0%, rgba(8, 30, 25, 0.56) 100%);
+    opacity: 0;
+  }
+  #subtitle {
+    position: absolute;
+    left: 0; right: 0; bottom: 48px;
+    text-align: center;
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    text-shadow: 0 4px 20px rgba(6, 28, 24, 0.85), 0 2px 6px rgba(0, 0, 0, 0.65);
+    opacity: 0;
+  }
+  #subtitle .hi { color: #FFE054; }
+
+  /* Immersive High-Five CTA elements (16.4s - 20.0s) — ZERO rounded boxes/pills */
+  #cta-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  #text-scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 58% 48% at 83% 84%, rgba(8, 36, 31, 0.72) 0%, rgba(8, 36, 31, 0.42) 52%, transparent 82%);
+  }
+  #ground-shadow {
+    position: absolute;
+    left: 1225px; top: 962px;
+    width: 245px; height: 42px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(14, 34, 24, 0.34) 0%, rgba(14, 34, 24, 0.12) 55%, transparent 78%);
+    filter: blur(8px);
+  }
+  #mascot-wrap {
+    position: absolute;
+    left: 1054px;
+    top: 2px;
+    width: 495px;
+    height: 495px;
+    transform-origin: 35% 55%;
+  }
+  #mascot-wrap img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 26px rgba(10, 42, 34, 0.24))
+            drop-shadow(6px -4px 12px rgba(255, 242, 184, 0.48))
+            brightness(1.03) saturate(1.06);
+  }
+  #highfive-glow {
+    position: absolute;
+    left: 1196px; top: 276px;
+    width: 156px; height: 156px;
+    margin-left: -78px; margin-top: -78px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,240,0.92) 0%, rgba(255,224,102,0.55) 32%, rgba(255,204,51,0.12) 60%, transparent 76%);
+    opacity: 0;
+  }
+  #highfive-svg {
+    position: absolute;
+    left: 1076px; top: 156px;
+    width: 240px; height: 240px;
+    opacity: 0;
+  }
+  #cta-editorial {
+    position: absolute;
+    right: 84px;
+    bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    color: #FFFFFF;
+  }
+  .kicker {
+    font-size: 30px;
+    font-weight: 900;
+    color: #FFE47A;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
+    margin-bottom: 10px;
+  }
+  .headline {
+    font-size: 76px;
+    font-weight: 900;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    color: #FFFFFF;
+    text-shadow: 0 6px 26px rgba(6, 30, 25, 0.68);
+  }
+  .headline .hi { color: #FFE054; }
+  .divider-line {
+    width: 120px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #FFE054);
+    margin: 20px 0 18px;
+    border-radius: 2px;
+  }
+  .cta-line {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #FFFFFF;
+    text-shadow: 0 4px 18px rgba(6, 30, 25, 0.75);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .cta-arrow { color: #FFE054; font-size: 44px; }
+  .meta {
+    margin-top: 14px;
+    font-size: 20px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="sub-scrim"></div>
+  <div id="subtitle"></div>
+
+  <div id="cta-layer">
+    <div id="text-scrim"></div>
+    <div id="ground-shadow"></div>
+    <div id="mascot-wrap"><img src="IMG_MASCOT" /></div>
+    <div id="highfive-glow"></div>
+    <svg id="highfive-svg" viewBox="0 0 240 240" fill="none">
+      <g stroke="#FFF7C2" stroke-width="4.5" stroke-linecap="round">
+        <line x1="120" y1="68" x2="120" y2="38" />
+        <line x1="158" y1="82" x2="178" y2="62" />
+        <line x1="82" y1="82" x2="62" y2="62" />
+        <line x1="66" y1="120" x2="40" y2="120" />
+        <line x1="86" y1="158" x2="68" y2="176" />
+        <line x1="156" y1="158" x2="174" y2="176" />
+      </g>
+      <path d="M120 100 L125 115 L140 120 L125 125 L120 140 L115 125 L100 120 L115 115 Z" fill="#FFFFFF" />
+      <path d="M74 102 L77 109 L84 112 L77 115 L74 122 L71 115 L64 112 L71 109 Z" fill="#FFE054" />
+      <path d="M168 96 L171 103 L178 106 L171 109 L168 116 L165 109 L158 106 L165 103 Z" fill="#7BF0B8" />
+    </svg>
+    <div id="cta-editorial">
+      <div class="kicker">다음 초록 구조대원은 바로 너!</div>
+      <div class="headline">너도 우리 공원을<br/><span class="hi">구해 줄래?</span></div>
+      <div class="divider-line"></div>
+      <div class="cta-line">상동도서관 앞에서 게임 시작! <span class="cta-arrow">→</span></div>
+      <div class="meta">무료 체험 · 개인정보 입력 없음 &nbsp;|&nbsp; 북스케이프 · kindy.kr</div>
+    </div>
+  </div>
+</div>
+<script>
+const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOutCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeOutBack = x => {
+  x = clamp(x);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+};
+
+const SUBS = [
+  { s: 0.15, e: 3.35, html: '도서관 앞 공원, <span class="hi">작은 문제</span>가 숨어 있어!' },
+  { s: 3.65, e: 8.15, html: '직접 <span class="hi">게임에 도전</span>하며 원인을 깨달아요!' },
+  { s: 8.50, e: 13.05, html: '흙·물·공기·자원순환까지, <span class="hi">놀이가 습관으로!</span>' },
+  { s: 13.40, e: 16.05, html: '우리 손으로 되살린 <span class="hi">초록 공원!</span>' },
+];
+
+const $ = id => document.getElementById(id);
+
+window.renderAt = function(t) {
+  let sub = null;
+  for (const s of SUBS) {
+    if (t >= s.s && t <= s.e) { sub = s; break; }
+  }
+  if (sub) {
+    const fin = easeOutCubic((t - sub.s) / 0.25);
+    const fout = easeOutCubic((sub.e - t) / 0.22);
+    const op = Math.min(fin, fout);
+    $('subtitle').innerHTML = sub.html;
+    $('subtitle').style.opacity = String(op);
+    $('subtitle').style.transform = `translateY(${lerp(18, 0, fin)}px)`;
+    $('sub-scrim').style.opacity = String(op);
+  } else {
+    $('subtitle').style.opacity = '0';
+    $('sub-scrim').style.opacity = '0';
+  }
+
+  // Immersive High-Five CTA from 16.25s -> 20.0s
+  if (t >= 16.25) {
+    const u = clamp((t - 16.25) / 0.55);
+    const bounce = easeOutBack(u);
+    const floatY = Math.sin((t - 16.25) * 4.5) * 7;
+    $('cta-layer').style.opacity = String(easeOutCubic((t - 16.25) / 0.28));
+
+    // Mascot leaps upward from bottom-right right into high-five!
+    const mx = lerp(240, 0, clamp(bounce, 0, 1.08));
+    const my = lerp(340, 0, clamp(bounce, 0, 1.08)) + floatY;
+    const rot = lerp(18, -7, clamp(bounce, 0, 1.08));
+    const sc = lerp(0.55, 1.0, clamp(bounce, 0, 1.08));
+    $('mascot-wrap').style.transform = `translate(${mx}px, ${my}px) rotate(${rot}deg) scale(${sc})`;
+    $('ground-shadow').style.transform = `scale(${lerp(0.4, 1.0, u)})`;
+
+    // Golden high-five sparkle pops right as hands meet (~16.55s)
+    if (t >= 16.50) {
+      const hu = clamp((t - 16.50) / 0.35);
+      const pulse = 1 + 0.08 * Math.sin((t - 16.50) * 8);
+      $('highfive-glow').style.opacity = String(easeOutCubic(hu));
+      $('highfive-glow').style.transform = `scale(${lerp(0.3, 1.05, easeOutBack(hu)) * pulse})`;
+      $('highfive-svg').style.opacity = String(easeOutCubic(hu));
+      $('highfive-svg').style.transform = `scale(${lerp(0.4, 1.0, easeOutBack(hu))}) rotate(${(t - 16.50) * 14}deg)`;
+    } else {
+      $('highfive-glow').style.opacity = '0';
+      $('highfive-svg').style.opacity = '0';
+    }
+
+    // Editorial child-first CTA glides up gently
+    const tu = easeOutCubic(clamp((t - 16.55) / 0.50));
+    $('cta-editorial').style.opacity = String(tu);
+    $('cta-editorial').style.transform = `translateY(${lerp(28, 0, tu)}px)`;
+  } else {
+    $('cta-layer').style.opacity = '0';
+  }
+};
+window.renderAt(0.0);
+</script>
+</body>
+</html>
