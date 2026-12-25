@@ -13,10 +13,10 @@ AUDIO_DIR.mkdir(parents=True, exist_ok=True)
 
 VO_LINES = [
     # (filename, start_sec, voice, rate, pitch, text)
-    ("vo_1_hook.mp3", 0.08, "ko-KR-SunHiNeural", "+15%", "+2Hz", "도서관 앞 공원, 작은 문제가 숨어 있어."),
-    ("vo_2_play.mp3", 3.60, "ko-KR-SunHiNeural", "+12%", "+4Hz", "직접 게임에 도전하며 원인을 깨달아요!"),
-    ("vo_3_learn.mp3", 8.40, "ko-KR-SunHiNeural", "+12%", "+4Hz", "흙·물·공기·자원순환까지, 놀이가 습관으로!"),
-    ("vo_4_climax.mp3", 13.00, "ko-KR-SunHiNeural", "+12%", "+5Hz", "우리 손으로 되살린 초록 공원!"),
+    ("vo_1_hook.mp3", 0.08, "ko-KR-SunHiNeural", "+18%", "+5Hz", "흙 속에 비닐이, 이 이야기로 출동!"),
+    ("vo_2_play.mp3", 3.70, "ko-KR-SunHiNeural", "+12%", "+6Hz", "도서관 앞 게임으로 흙 속 오염을 물리쳐!"),
+    ("vo_3_learn.mp3", 8.45, "ko-KR-SunHiNeural", "+12%", "+6Hz", "이제 알았어! 비닐은 우리 손으로 쏙!"),
+    ("vo_4_climax.mp3", 12.95, "ko-KR-SunHiNeural", "+14%", "+7Hz", "와, 초록 공원이 살아났어!"),
     ("vo_5_cta.mp3", 15.85, "ko-KR-SunHiNeural", "+18%", "+11Hz", "다음은 너야! 도서관 앞에서 같이 게임하자!"),
 ]
 

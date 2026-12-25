@@ -26,35 +26,35 @@ COMMON_NEGATIVE = (
 SCENES = [
     {
         "name": "clip1_hook",
-        "prefix": "kf1_hook_discovery",
+        "prefix": "kf1_v4_floating_button_clean",
         "prompt": (
-            "Cinematic 35mm live-action family commercial shot. The 8-year-old Korean girl "
-            "in a mint-green hoodie stays crouched beside the library flowerbed, leaning slightly "
-            "closer with gentle curiosity and blinking naturally as she watches the tiny earthworm "
-            "wiggle slowly around the crumpled clear plastic in the dark soil. A soft breeze rustles "
-            "the leaves and her hair; subtle slow cinematic camera push-in."
+            "Cinematic 35mm live-action children's commercial shot. Crouched beside the library flowerbed, "
+            "the 8-year-old Korean girl smiles with bright curiosity and reaches her right index finger gently "
+            "forward to press the luminous translucent 3D golden floating button hovering in mid-air above the "
+            "wiggling earthworm and clear plastic in the soil. As her fingertip touches the glowing golden button, "
+            "warm golden sparkles ripple softly outward while the text stays crisp and steady; gentle breeze in the trees."
         ),
     },
     {
         "name": "clip2_gameplay",
-        "prefix": "kf2_rising_gameplay",
+        "prefix": "kf2_v2_kiosk_fighting",
         "prompt": (
-            "Cinematic 35mm live-action family commercial shot. The 8-year-old Korean girl "
-            "stands enthusiastically in front of the outdoor touchscreen kiosk outside the curved "
-            "glass library, tapping and swiping playfully with both hands as glowing blue and green "
-            "sparkles animate across the colorful 3D eco-game on screen. She smiles excitedly as warm "
-            "sunbeams filter through the moving park trees behind her; smooth gentle camera arc."
+            "Cinematic 35mm live-action children's commercial shot from the close over-the-shoulder angle behind "
+            "the 8-year-old Korean girl at the outdoor library kiosk. Her left fingers actively steer the bottom-left "
+            "teal virtual joystick while her right hand enthusiastically taps the bottom-right red attack button. "
+            "On the large bright kiosk screen, the cute blue character dashes inside the underground battle arena "
+            "unleashing vivid golden combo hit sparks against the gray rock soil monsters; steady natural camera hold."
         ),
     },
     {
         "name": "clip3_mastery",
-        "prefix": "kf3_rising_mastery",
+        "prefix": "kf3_v2_awareness_action",
         "prompt": (
-            "Cinematic 35mm live-action family commercial shot. Smiling brightly with proud "
-            "understanding, the 8-year-old Korean girl neatly peels the clear plastic label off "
-            "the PET water bottle beside the colorful green, blue, and yellow recycling bins outside "
-            "the library. The glowing translucent eco-badge bubbles gently bob and float upward in "
-            "warm sunlit air as trees sway softly behind her; steady natural camera movement."
+            "Heartwarming cinematic 35mm live-action children's commercial shot bathed in warm afternoon sunlight. "
+            "Smiling with proud, caring environmental awareness after playing the game, the 8-year-old Korean girl "
+            "gently lifts the crumpled clear plastic scrap completely up out of the flowerbed soil and moves it "
+            "neatly toward the gray park recycling bin beside her, leaving the rich flowerbed clean and healthy. "
+            "Soft golden sunbeams sway across the curved-glass library and park trees behind her."
         ),
     },
     {
