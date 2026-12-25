@@ -66,8 +66,16 @@ def call_nano_banana_edit(api_key: str, prompt: str, image_paths: list[Path], ou
     return out_path
 
 
-def render_kf1_with_website_bubbles(base_img: Path, out_img: Path, scratch_html: Path) -> None:
-    """Overlay crisp, website-authentic Korean educational discovery bubbles popping up from the soil."""
+def render_kf1_mission_hook(
+    base_img: Path,
+    mascot_img: Path,
+    out_img: Path,
+    scratch_html: Path,
+) -> None:
+    """Composite an authentic kindy.kr Bookscape mission-hook HUD onto the live-action discovery shot:
+    - Subtle AR discovery ping (`발견 01 · 비닐 조각`) locking onto the spotted earthworm & plastic
+    - Exact website bottom dialogue bar (`핸썹` + `어라? 여기에 무슨 일이? 새로운 토양 미션을 발견했어!` + `이 이야기로 출동! ↗`)
+    """
     html = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -77,123 +85,163 @@ def render_kf1_with_website_bubbles(base_img: Path, out_img: Path, scratch_html:
   body {{
     width: 1920px; height: 1080px; overflow: hidden;
     font-family: "Noto Sans CJK KR", sans-serif;
-    position: relative; background: #1A241E;
+    position: relative; background: #102A24;
   }}
+  /* Shift live-action photo gently upward so worm, plastic, and pointing hand sit cleanly above bottom bar */
   .bg {{
-    position: absolute; inset: 0;
+    position: absolute;
+    left: 0; top: -112px;
     width: 1920px; height: 1080px;
     object-fit: cover;
   }}
-  /* Subtle warm sunlight & depth polish */
   .vignette {{
     position: absolute; inset: 0;
-    background: radial-gradient(ellipse 85% 85% at 50% 50%, transparent 62%, rgba(12, 24, 18, 0.28) 100%);
+    background: linear-gradient(180deg, rgba(8,28,22,0.16) 0%, transparent 25%, transparent 74%, rgba(8,28,22,0.28) 100%);
     pointer-events: none;
   }}
-  /* Website-styled Bookscape educational discovery bubbles popping up from the worm/soil */
-  .bubble {{
+
+  /* Top-left subtle website mission breadcrumb (matches Screenshot 2 header) */
+  .top-tag {{
     position: absolute;
-    background: rgba(250, 248, 240, 0.96);
-    border: 4px solid #147D56;
-    border-radius: 30px;
-    padding: 20px 30px;
-    box-shadow: 0 18px 40px rgba(10, 38, 30, 0.28), 0 0 0 5px rgba(255, 255, 255, 0.45);
+    left: 48px; top: 38px;
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 10px 24px;
+    border-radius: 14px;
+    background: rgba(250, 248, 240, 0.90);
+    border: 2.5px solid rgba(15, 61, 54, 0.25);
+    box-shadow: 0 10px 26px rgba(10, 36, 30, 0.22);
     color: #0F3D36;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
   }}
-  .bubble-1 {{
-    left: 118px;
-    top: 418px;
-    max-width: 650px;
-    transform: rotate(-1.5deg);
+  .top-dot {{
+    width: 13px; height: 13px; border-radius: 50%;
+    background: #F5A623;
+    box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.28);
   }}
-  .bubble-1::after {{
-    content: "";
+
+  /* Glowing AR Discovery Target Reticle directly around the spotted earthworm & plastic in the soil */
+  .target-ring-outer {{
     position: absolute;
-    left: 245px;
-    bottom: -24px;
-    width: 0; height: 0;
-    border-left: 18px solid transparent;
-    border-right: 18px solid transparent;
-    border-top: 24px solid #147D56;
+    left: 775px; top: 806px;
+    width: 330px; height: 126px;
+    margin-left: -165px; margin-top: -63px;
+    border-radius: 50%;
+    border: 3.5px dashed rgba(255, 224, 84, 0.95);
+    box-shadow: 0 0 30px rgba(255, 224, 84, 0.55), inset 0 0 22px rgba(255, 224, 84, 0.16);
+    pointer-events: none;
   }}
-  .bubble-1::before {{
-    content: "";
+  .target-ring-inner {{
     position: absolute;
-    left: 249px;
-    bottom: -18px;
-    width: 0; height: 0;
-    border-left: 14px solid transparent;
-    border-right: 14px solid transparent;
-    border-top: 19px solid rgba(250, 248, 240, 0.96);
-    z-index: 2;
+    left: 775px; top: 806px;
+    width: 244px; height: 84px;
+    margin-left: -122px; margin-top: -42px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.85);
+    pointer-events: none;
   }}
-  .tag-amber {{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 16px;
-    border-radius: 999px;
-    background: #FFF0C2;
-    border: 2px solid #E5A100;
-    color: #8A5B00;
+  .target-stem {{
+    position: absolute;
+    left: 650px; top: 616px;
+    width: 120px; height: 140px;
+    pointer-events: none;
+  }}
+  /* Crisp website-style Discovery Pin (`발견 01 · 비닐 조각`) modeled directly on Screenshot 2 */
+  .discovery-pin {{
+    position: absolute;
+    left: 338px; top: 534px;
+    display: flex; align-items: center; gap: 14px;
+    padding: 13px 24px 13px 16px;
+    border-radius: 16px;
+    background: rgba(250, 248, 240, 0.95);
+    border: 3px solid #0F3D36;
+    box-shadow: 0 16px 36px rgba(8, 32, 26, 0.34);
+  }}
+  .pin-num {{
+    padding: 6px 14px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    color: #0F3D36;
     font-size: 21px;
     font-weight: 900;
-    margin-bottom: 10px;
+    white-space: nowrap;
   }}
-  .b-title {{
+  .pin-text {{
+    display: flex; flex-direction: column; gap: 2px;
+  }}
+  .pin-title {{
+    font-size: 28px;
+    font-weight: 900;
+    color: #0F3D36;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }}
+  .pin-sub {{
+    font-size: 19px;
+    font-weight: 700;
+    color: #3E635B;
+  }}
+
+  /* Exact authentic kindy.kr Bookscape bottom Handsup dialogue bar (from Screenshot 1) */
+  .site-bar {{
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 158px;
+    background: #FFFFFF;
+    border-top: 6px solid #0284C7;
+    box-shadow: 0 -14px 40px rgba(8, 32, 26, 0.28);
+    display: flex;
+    align-items: center;
+    padding: 0 56px 0 326px;
+    gap: 28px;
+    z-index: 20;
+  }}
+  .handsup-pop {{
+    position: absolute;
+    left: 52px;
+    bottom: 6px;
+    width: 248px;
+    height: 248px;
+    object-fit: contain;
+    z-index: 25;
+    filter: drop-shadow(0 6px 14px rgba(8, 32, 26, 0.18));
+  }}
+  .speaker-badge {{
+    flex-shrink: 0;
+    padding: 16px 28px;
+    border-radius: 18px;
+    background: #F5B700;
+    color: #0F3D36;
     font-size: 36px;
     font-weight: 900;
-    line-height: 1.25;
     letter-spacing: -0.02em;
+    box-shadow: 0 4px 12px rgba(245, 183, 0, 0.28);
+  }}
+  .dialogue-text {{
+    flex: 1;
+    font-size: 40px;
+    font-weight: 800;
     color: #0F3D36;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
   }}
-  .b-title .em {{ color: #D97706; }}
-
-  .bubble-2 {{
-    left: 68px;
-    top: 174px;
-    max-width: 620px;
-    border-color: #E5A100;
-    background: rgba(255, 251, 236, 0.96);
-    transform: rotate(1.4deg);
-  }}
-  .b2-text {{
-    font-size: 31px;
+  .dialogue-text .accent {{
+    color: #0E7C5B;
     font-weight: 900;
-    line-height: 1.32;
+  }}
+  .mission-go {{
+    flex-shrink: 0;
+    padding: 20px 36px;
+    border-radius: 18px;
+    background: #F5B700;
+    color: #0F3D36;
+    font-size: 32px;
+    font-weight: 900;
     letter-spacing: -0.02em;
-    color: #163B34;
-  }}
-  .b2-sub {{
-    margin-top: 6px;
-    font-size: 22px;
-    font-weight: 700;
-    color: #2B6B58;
-  }}
-
-  .bubble-3 {{
-    position: absolute;
-    left: 468px;
-    top: 636px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 13px 26px;
-    border-radius: 26px;
-    border: 3.5px solid #22A861;
-    background: rgba(236, 253, 243, 0.96);
-    color: #0F4D34;
-    font-size: 25px;
-    font-weight: 900;
-    box-shadow: 0 14px 30px rgba(10, 48, 34, 0.25);
-    transform: rotate(2deg);
-  }}
-  /* Small rising sparkle dots linking soil -> educational bubbles */
-  .sparkle {{
-    position: absolute;
-    border-radius: 50%;
-    background: #FFE26A;
-    box-shadow: 0 0 18px rgba(255, 226, 106, 0.95);
+    box-shadow: 0 8px 20px rgba(245, 183, 0, 0.35);
+    white-space: nowrap;
   }}
 </style>
 </head>
@@ -201,25 +249,34 @@ def render_kf1_with_website_bubbles(base_img: Path, out_img: Path, scratch_html:
   <img class="bg" src="{base_img.resolve().as_uri()}" />
   <div class="vignette"></div>
 
-  <!-- Rising dots from soil to bubbles -->
-  <div class="sparkle" style="left:450px; top:760px; width:16px; height:16px;"></div>
-  <div class="sparkle" style="left:415px; top:712px; width:20px; height:20px; background:#6EE7B7;"></div>
-  <div class="sparkle" style="left:386px; top:662px; width:14px; height:14px;"></div>
-
-  <!-- Website Educational Bubble 2 (Why it matters — directly from site's 발견 01) -->
-  <div class="bubble bubble-2">
-    <div class="b2-text">💡 비닐은 흙에 묻어도 금방 없어지지 않아!</div>
-    <div class="b2-sub">눈에 안 보여도 흙 속에 그대로 남아 있어요</div>
+  <!-- Subtle top website mission label -->
+  <div class="top-tag">
+    <div class="top-dot"></div>
+    <span>토양 미션 · 흙 속 오염 물리치기</span>
   </div>
 
-  <!-- Website Educational Bubble 1 (Direct site question over earthworm) -->
-  <div class="bubble bubble-1">
-    <div class="tag-amber">🌱 토양 · 발견 01 · 비닐 조각</div>
-    <div class="b-title">“어? 지렁이가 왜 자꾸 <span class="em">돌아갈까?</span>”</div>
+  <!-- AR target reticle on the spotted earthworm & buried plastic -->
+  <div class="target-ring-outer"></div>
+  <div class="target-ring-inner"></div>
+  <svg class="target-stem" viewBox="0 0 110 145" fill="none">
+    <path d="M 10 10 L 62 72 L 94 128" stroke="#FFE054" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 7" />
+    <circle cx="94" cy="128" r="7" fill="#FFE054" />
+  </svg>
+  <div class="discovery-pin">
+    <div class="pin-num">발견 01</div>
+    <div class="pin-text">
+      <div class="pin-title">비닐 조각</div>
+      <div class="pin-sub">지렁이의 돌아가는 길</div>
+    </div>
   </div>
 
-  <!-- Curiosity prompt bubble -->
-  <div class="bubble-3">❓ 왜 문제가 될까?</div>
+  <!-- Exact kindy.kr Handsup bottom mission dialogue bar -->
+  <img class="handsup-pop" src="{mascot_img.resolve().as_uri()}" />
+  <div class="site-bar">
+    <div class="speaker-badge">핸썹</div>
+    <div class="dialogue-text">어라? 여기에 무슨 일이? <span class="accent">새 토양 미션</span>을 발견했어!</div>
+    <div class="mission-go">이 이야기로 출동! ↗</div>
+  </div>
 </body>
 </html>"""
     scratch_html.write_text(html, encoding="utf-8")
@@ -234,22 +291,20 @@ def render_kf1_with_website_bubbles(base_img: Path, out_img: Path, scratch_html:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate revised Keyframe 1 & Keyframe 2.")
+    parser = argparse.ArgumentParser(description="Generate revised Keyframe 1 (mission hook) & Keyframe 2 (kiosk fighting game).")
     parser.add_argument("--kf1-ref", type=Path, required=True)
     parser.add_argument("--kf2-ref", type=Path, required=True)
     parser.add_argument("--game-screenshot", type=Path, required=True)
+    parser.add_argument("--mascot", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--skip-kf1-base", action="store_true")
+    parser.add_argument("--skip-kf2", action="store_true")
     args = parser.parse_args()
 
     api_key = (os.environ.get("FAL_API") or os.environ.get("FAL_KEY") or "").strip()
-    if not api_key:
-        print("Error: FAL_API / FAL_KEY environment variable is not set.", file=sys.stderr)
-        sys.exit(1)
-
     args.out_dir.mkdir(parents=True, exist_ok=True)
     kf1_base = args.out_dir / "kf1_v2_pointing_base.jpg"
-    kf1_final = args.out_dir / "kf1_v2_worm_bubbles.jpg"
+    kf1_final = args.out_dir / "kf1_v3_mission_hook.jpg"
     kf2_final = args.out_dir / "kf2_v2_kiosk_fighting.jpg"
 
     prompt_kf1 = (
@@ -258,7 +313,6 @@ def main() -> None:
         "and flowerbed setting, but make her pose much more lively, expressive, and dynamic: she leans forward excitedly "
         "on the right side of the frame with an animated curious 'aha!' smile, extending her right hand to point clearly "
         "down at the wiggling reddish earthworm turning around the crumpled piece of clear plastic in the dark flowerbed soil. "
-        "Keep clean open space on the upper-left and mid-left area above the soil and worm for floating educational bubbles. "
         "Natural 35mm cinema live-action photo, crisp shallow depth of field, absolutely no text, no watermarks."
     )
 
@@ -280,15 +334,19 @@ def main() -> None:
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         futures = []
         if not (args.skip_kf1_base and kf1_base.exists()):
+            if not api_key:
+                raise RuntimeError("FAL_API / FAL_KEY is required when generating kf1_base")
             futures.append(pool.submit(call_nano_banana_edit, api_key, prompt_kf1, [args.kf1_ref], kf1_base))
-        # Pass kf1_ref (protagonist + library identity without locking to old wide side-angle kiosk framing) + game_screenshot
-        futures.append(pool.submit(call_nano_banana_edit, api_key, prompt_kf2, [args.kf1_ref, args.game_screenshot], kf2_final))
+        if not (args.skip_kf2 and kf2_final.exists()):
+            if not api_key:
+                raise RuntimeError("FAL_API / FAL_KEY is required when generating kf2")
+            futures.append(pool.submit(call_nano_banana_edit, api_key, prompt_kf2, [args.kf1_ref, args.game_screenshot], kf2_final))
         for fut in futures:
             fut.result()
 
-    scratch_html = args.out_dir / "scratch" / "kf1_v2_bubbles.html"
+    scratch_html = args.out_dir / "scratch" / "kf1_v3_mission_hook.html"
     scratch_html.parent.mkdir(parents=True, exist_ok=True)
-    render_kf1_with_website_bubbles(kf1_base, kf1_final, scratch_html)
+    render_kf1_mission_hook(kf1_base, args.mascot, kf1_final, scratch_html)
 
 
 if __name__ == "__main__":
